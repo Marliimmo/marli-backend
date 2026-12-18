@@ -25,6 +25,13 @@ const visiteSchema = mongoose.Schema({
   },
   messageAgence: { type: String, default: '' },
   jeton: { type: String, required: true, unique: true },
+  origine: {
+    arrivee: { type: String, default: '' },
+    referrer: { type: String, default: '' },
+    page: { type: String, default: '' },
+    canal: { type: String, default: '' },
+    formulaire: { type: String, default: '' },
+  },
   emailEnvoye: { type: Boolean, default: false },
   lu: { type: Boolean, default: false },
   historique: [{ date: { type: Date, default: Date.now }, texte: String }],

@@ -15,6 +15,13 @@ const messageSchema = mongoose.Schema({
   pieces: { type: String, default: '' },
   budget: { type: String, default: '' },
   contenu: { type: String, default: '' },
+  origine: {
+    arrivee: { type: String, default: '' },
+    referrer: { type: String, default: '' },
+    page: { type: String, default: '' },
+    canal: { type: String, default: '' },
+    formulaire: { type: String, default: '' },
+  },
   emailEnvoye: { type: Boolean, default: false },
   lu: { type: Boolean, default: false },
   dateAdd: { type: Date, default: Date.now },

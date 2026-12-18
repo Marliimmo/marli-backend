@@ -5,6 +5,7 @@ const Reglage = require('../../models/Reglage');
 const BienModel = require('../../models/Bien');
 const mail = require('../../midlewares/notificationEmail/visiteNotif');
 const { str, isEmail } = require('../../midlewares/security');
+const { lireOrigine } = require('../../midlewares/origine');
 
 const TZ = 'Europe/Paris';
 const OCCUPEE = ['en_attente', 'confirmee', 'proposee'];
@@ -202,6 +203,7 @@ exports.demande = async (req, res) => {
       titre: bien.title || d.ref,
       creneau: t,
       jeton: crypto.randomBytes(18).toString('hex'),
+      origine: lireOrigine(b.origine, 'visite'),
       historique: [{ texte: `Demande pour le ${mail.quand(t)}` }],
     });
     try {

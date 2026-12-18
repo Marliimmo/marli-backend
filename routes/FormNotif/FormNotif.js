@@ -11,6 +11,7 @@ router.post('/selling', formLimiter, honeypot, ctrlUser.selling);
 
 // Messages reçus, consultables dans le dashboard
 router.get('/messages', auth, ctrlUser.listMessages);
+router.get('/statistiques', auth, ctrlUser.statistiques);
 router.patch('/messages/:id', auth, ctrlUser.markMessage);
 router.delete('/messages/:id', auth, ctrlUser.deleteMessage);
 
