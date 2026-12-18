@@ -16,6 +16,7 @@ const imagesBienRouteur = require("./routes/Bien/GestionImages/GestionImages");
 const bienRouteur = require("./routes/Bien/GestionBien/GestionBien");
 const formNotifRouteur = require("./routes/FormNotif/FormNotif");
 const articleRouteur = require("./routes/Article/ArticleRoutes");
+const visiteRouteur = require("./routes/Visite/Visite");
 const mongoose = require("mongoose");
 
 const mongoURI = process.env.MONGODB_URI;
@@ -75,6 +76,7 @@ app.use('/bien', [bienRouteur, imagesBienRouteur]);
 app.use('/form', [formNotifRouteur]);
 app.use('/medias', express.static(path.join(__dirname, 'medias')));
 app.use('/article', articleRouteur);
+app.use('/visite', visiteRouteur);
 app.use('/uploads', express.static('uploads'));
 app.use('/imagesWanted', express.static(path.join(__dirname, 'imagesWanted')));
 

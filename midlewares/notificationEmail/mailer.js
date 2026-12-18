@@ -23,6 +23,10 @@ async function sendWithBrevo(cfg) {
     subject: cfg.subject,
     htmlContent: cfg.html,
     ...(cfg.replyTo ? { replyTo: parseAddress(cfg.replyTo) } : {}),
+    // pièces jointes : [{ filename, content (texte) }], ex. invitation agenda .ics
+    ...(cfg.attachments && cfg.attachments.length
+      ? { attachment: cfg.attachments.map((a) => ({ name: a.filename, content: Buffer.from(a.content).toString('base64') })) }
+      : {}),
   };
   const res = await fetch(BREVO_URL, {
     method: 'POST',
